@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asthma Companion</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Asthma Companion</h1>
+        <p>
+          Early-warning risk estimator for worsening asthma based on omics,
+          clinician input, weather triggers, and daily patient-reported signals.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Risk Inputs</h2>
+        <form id="risk-form">
+          <div class="grid">
+            <label>
+              Clinical omics risk marker (0-100)
+              <input id="omics" type="number" min="0" max="100" value="35" required />
+            </label>
+
+            <label>
+              Doctor concern level (0-100)
+              <input id="doctor" type="number" min="0" max="100" value="30" required />
+            </label>
+
+            <label>
+              Weather trigger severity (0-100)
+              <input id="weather" type="number" min="0" max="100" value="45" required />
+            </label>
+
+            <label>
+              Patient symptom severity (0-100)
+              <input id="symptoms" type="number" min="0" max="100" value="40" required />
+            </label>
+
+            <label>
+              Night awakenings (last 7 days)
+              <input id="night-awake" type="number" min="0" max="7" value="2" required />
+            </label>
+
+            <label>
+              Rescue inhaler uses (last 7 days)
+              <input id="rescue" type="number" min="0" max="50" value="6" required />
+            </label>
+          </div>
+
+          <button type="submit">Predict Worsening Risk</button>
+        </form>
+      </section>
+
+      <section class="card" id="results" aria-live="polite">
+        <h2>Prediction</h2>
+        <p class="muted">Submit the form to generate risk estimates.</p>
+      </section>
+
+      <section class="card info">
+        <h2>Clinical Note</h2>
+        <p>
+          This prototype is for decision support and education only. It is not
+          a medical diagnosis system and does not replace emergency or clinical
+          care.
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
