@@ -3,73 +3,123 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Asthma Companion</title>
+    <title>Asthma Companion Twin Console</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="container">
-      <header class="hero">
-        <h1>Asthma Companion</h1>
-        <p>
-          Early-warning risk estimator for worsening asthma based on omics,
-          clinician input, weather triggers, and daily patient-reported signals.
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+    <main class="shell">
+      <header class="hero glass">
+        <p class="kicker">Asthma Companion</p>
+        <h1>Digital Twin Trigger Intelligence</h1>
+        <p class="hero-copy">
+          Predict likely asthma worsening ahead of real attacks by combining gene
+          signatures, biomarkers, diagnosis/endotype context, routine asthma
+          tests, blood tests, weather burden, and clinician plus patient input.
         </p>
       </header>
 
-      <section class="card">
-        <h2>Risk Inputs</h2>
-        <form id="risk-form">
-          <div class="grid">
-            <label>
-              Clinical omics risk marker (0-100)
-              <input id="omics" type="number" min="0" max="100" value="35" required />
-            </label>
-
-            <label>
-              Doctor concern level (0-100)
-              <input id="doctor" type="number" min="0" max="100" value="30" required />
-            </label>
-
-            <label>
-              Weather trigger severity (0-100)
-              <input id="weather" type="number" min="0" max="100" value="45" required />
-            </label>
-
-            <label>
-              Patient symptom severity (0-100)
-              <input id="symptoms" type="number" min="0" max="100" value="40" required />
-            </label>
-
-            <label>
-              Night awakenings (last 7 days)
-              <input id="night-awake" type="number" min="0" max="7" value="2" required />
-            </label>
-
-            <label>
-              Rescue inhaler uses (last 7 days)
-              <input id="rescue" type="number" min="0" max="50" value="6" required />
-            </label>
+      <section class="layout">
+        <form id="risk-form" class="glass form-card">
+          <h2>Twin Data Entry</h2>
+          <div class="guide">
+            <h3>How to Enter Data</h3>
+            <ul>
+              <li><strong>Gene status:</strong> Enter a 0-100 concern score per gene (0 = normal profile, 100 = strong dysregulation).</li>
+              <li><strong>Biomarkers/tests:</strong> Enter lab values in the listed units from the latest report.</li>
+              <li><strong>Clinical fields:</strong> Select diagnosis/endotype, then add clinician and symptom severity scores.</li>
+              <li><strong>If unsure:</strong> keep default values and update once verified by your doctor or lab system.</li>
+            </ul>
           </div>
 
-          <button type="submit">Predict Worsening Risk</button>
+          <fieldset class="panel">
+            <legend>Gene Status (0-100 dysregulation)</legend>
+            <div class="grid">
+              <label>IL4R activity<input id="gene-il4r" type="number" min="0" max="100" value="38" required /><small>From genomic risk or expression interpretation, mapped to 0-100.</small></label>
+              <label>ORMDL3 activity<input id="gene-ormdl3" type="number" min="0" max="100" value="44" required /><small>Higher score means higher airway inflammation tendency.</small></label>
+              <label>ADRB2 activity<input id="gene-adrb2" type="number" min="0" max="100" value="27" required /><small>Reflects bronchodilator-response related gene behavior risk.</small></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Biomarker Status</legend>
+            <div class="grid">
+              <label>FeNO (ppb)<input id="feno" type="number" min="0" max="300" value="42" required /><small>Use latest exhaled nitric oxide value from clinic/device.</small></label>
+              <label>Total IgE (IU/mL)<input id="ige" type="number" min="0" max="2000" value="240" required /><small>Enter lab IgE exactly as reported.</small></label>
+              <label>Blood eosinophils (/uL)<input id="eos" type="number" min="0" max="2000" value="380" required /><small>Absolute eosinophil count from CBC differential.</small></label>
+              <label>Periostin (ng/mL)<input id="periostin" type="number" min="0" max="250" value="68" required /><small>Optional research biomarker; keep default if unavailable.</small></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Clinical Diagnosis and Endotype</legend>
+            <div class="grid">
+              <label>
+                Diagnosis severity
+                <select id="diagnosis">
+                  <option value="20">Mild persistent</option>
+                  <option value="45" selected>Moderate persistent</option>
+                  <option value="75">Severe persistent</option>
+                </select>
+                <small>Choose current physician-documented asthma severity.</small>
+              </label>
+              <label>
+                Endotype
+                <select id="endotype">
+                  <option value="50" selected>T2-high eosinophilic</option>
+                  <option value="30">T2-low neutrophilic</option>
+                  <option value="40">Mixed granulocytic</option>
+                  <option value="25">Paucigranulocytic</option>
+                </select>
+                <small>Select known inflammatory endotype (if available).</small>
+              </label>
+              <label>Clinician concern (0-100)<input id="doctor" type="number" min="0" max="100" value="52" required /><small>Doctor global risk impression for near-term worsening.</small></label>
+              <label>Patient symptom burden (0-100)<input id="symptoms" type="number" min="0" max="100" value="46" required /><small>Patient-reported symptom impact mapped to 0-100.</small></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Routine Asthma Tests</legend>
+            <div class="grid">
+              <label>FEV1 % predicted<input id="fev1" type="number" min="20" max="130" value="71" required /><small>From spirometry report (% predicted).</small></label>
+              <label>PEF variability %<input id="pef-var" type="number" min="0" max="100" value="24" required /><small>Daily peak-flow variability over recent period.</small></label>
+              <label>ACT score (5-25)<input id="act" type="number" min="5" max="25" value="15" required /><small>Asthma Control Test result.</small></label>
+              <label>Bronchodilator reversibility %<input id="bd-rev" type="number" min="0" max="40" value="14" required /><small>Change after bronchodilator from spirometry.</small></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend>Blood and Trigger Context</legend>
+            <div class="grid">
+              <label>CRP (mg/L)<input id="crp" type="number" min="0" max="100" value="8" required /><small>Inflammatory marker from blood tests.</small></label>
+              <label>NLR ratio<input id="nlr" type="number" min="0" max="30" value="3.8" step="0.1" required /><small>Neutrophil-to-lymphocyte ratio from CBC.</small></label>
+              <label>Vitamin D (ng/mL)<input id="vitd" type="number" min="0" max="100" value="19" required /><small>Lower values may be associated with poor control.</small></label>
+              <label>Weather trigger severity (0-100)<input id="weather" type="number" min="0" max="100" value="58" required /><small>Combined pollen, dust, humidity, and pollution burden.</small></label>
+              <label>Night awakenings in 7 days<input id="night-awake" type="number" min="0" max="7" value="3" required /><small>Count nights disturbed by asthma symptoms.</small></label>
+              <label>Rescue inhaler uses in 7 days<input id="rescue" type="number" min="0" max="50" value="9" required /><small>Total puffs/uses of reliever inhaler last week.</small></label>
+            </div>
+          </fieldset>
+
+          <button type="submit">Build Twin and Activate Protocols</button>
         </form>
-      </section>
 
-      <section class="card" id="results" aria-live="polite">
-        <h2>Prediction</h2>
-        <p class="muted">Submit the form to generate risk estimates.</p>
-      </section>
+        <aside class="stack">
+          <section class="glass card" id="results" aria-live="polite">
+            <h2>Prediction Core</h2>
+            <p class="muted">Submit data to generate the asthma digital twin output.</p>
+          </section>
 
-      <section class="card info">
-        <h2>Clinical Note</h2>
-        <p>
-          This prototype is for decision support and education only. It is not
-          a medical diagnosis system and does not replace emergency or clinical
-          care.
-        </p>
+          <section class="glass card info">
+            <h2>Clinical Safety Note</h2>
+            <p class="muted">
+              Prototype for educational and decision-support workflows only.
+              Not a medical device and not a substitute for emergency care.
+            </p>
+          </section>
+        </aside>
       </section>
     </main>
-
     <script src="./app.js"></script>
   </body>
 </html>
